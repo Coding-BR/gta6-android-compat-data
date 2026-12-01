@@ -23,7 +23,7 @@ Esses dados melhoram o diagnóstico e a priorização; não revelam por si só c
 - `schema/`: contrato versionado do JSON.
 - `templates/`: modelo para nova coleta.
 - `submissions/<login>/<YYYY-MM>/<id>/`: uma execução por arquivo.
-- `tools/`: validador local e do CI.
+- `tools/`: validador local para relatórios.
 - `docs/automation/`: modelo opcional de workflow para ativar quando o repositório tiver permissão de workflow.
 
 ## Validação local
@@ -32,4 +32,4 @@ Esses dados melhoram o diagnóstico e a priorização; não revelam por si só c
 py -3 tools/validate_reports.py --owner SEU-LOGIN --files caminho/para/report.json
 ```
 
-Somente `report.json` é aceito dentro de `submissions/`. Pull requests com outros arquivos ali, dados pessoais ou identificadores do aparelho são rejeitados.
+Somente `report.json` é aceito dentro de `submissions/`. O mantenedor rejeita pull requests com outros arquivos ali, dados pessoais ou identificadores do aparelho.
