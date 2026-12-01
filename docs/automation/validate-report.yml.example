@@ -1,0 +1,27 @@
+name: Validate report
+
+on:
+  pull_request:
+    paths:
+      - 'submissions/**/report.json'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate changed reports and ownership
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_OWNER: ${{ github.event.pull_request.user.login }}
+        run: |
+          git diff --name-only "origin/${BASE_REF}...HEAD" > changed-files.txt
+          python tools/validate_reports.py --owner "$PR_OWNER" --files-from changed-files.txt

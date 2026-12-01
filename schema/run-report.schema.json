@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Coding-BR/gta6-android-compat-data/blob/main/schema/run-report.schema.json",
+  "title": "Compatibility run report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "submission_id", "owner", "collected_at_utc", "environment", "software", "test", "result"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "submission_id": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8}$"},
+    "owner": {
+      "type": "object", "additionalProperties": false, "required": ["github_login"],
+      "properties": {"github_login": {"type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"}}
+    },
+    "collected_at_utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["device_class", "os", "cpu", "memory", "gpu"],
+      "properties": {
+        "device_class": {"enum": ["windows_pc", "linux_pc", "mac_pc", "android_phone", "other"]},
+        "device_model": {"type": "string", "minLength": 1, "maxLength": 100},
+        "soc_model": {"type": "string", "minLength": 1, "maxLength": 100},
+        "os": {
+          "type": "object", "additionalProperties": false, "required": ["name", "version", "architecture"],
+          "properties": {
+            "name": {"enum": ["windows", "linux", "macos", "android", "other"]},
+            "version": {"type": "string", "minLength": 1, "maxLength": 80},
+            "architecture": {"enum": ["x86_64", "arm64", "other"]}
+          }
+        },
+        "cpu": {
+          "type": "object", "additionalProperties": false,
+          "required": ["vendor", "model", "physical_cores", "logical_cores"],
+          "properties": {
+            "vendor": {"type": "string", "minLength": 1, "maxLength": 80},
+            "model": {"type": "string", "minLength": 1, "maxLength": 120},
+            "physical_cores": {"type": "integer", "minimum": 1, "maximum": 512},
+            "logical_cores": {"type": "integer", "minimum": 1, "maximum": 1024}
+          }
+        },
+        "memory": {
+          "type": "object", "additionalProperties": false, "required": ["system_ram_mb", "gpu_memory_type"],
+          "properties": {
+            "system_ram_mb": {"type": "integer", "minimum": 256, "maximum": 4194304},
+            "gpu_memory_type": {"enum": ["dedicated", "shared", "unified"]},
+            "gpu_memory_mb": {"type": ["integer", "null"], "minimum": 0, "maximum": 4194304}
+          }
+        },
+        "gpu": {
+          "type": "object", "additionalProperties": false,
+          "required": ["vendor", "model", "driver_version", "graphics_api", "api_version"],
+          "properties": {
+            "vendor": {"type": "string", "minLength": 1, "maxLength": 80},
+            "model": {"type": "string", "minLength": 1, "maxLength": 120},
+            "driver_version": {"type": "string", "minLength": 1, "maxLength": 100},
+            "graphics_api": {"enum": ["d3d12", "vulkan", "metal", "opengl", "other"]},
+            "api_version": {"type": "string", "minLength": 1, "maxLength": 40}
+          }
+        }
+      }
+    },
+    "software": {
+      "type": "object", "additionalProperties": false, "required": ["project_revision", "harness_version", "test_subject"],
+      "properties": {
+        "project_revision": {"type": "string", "minLength": 1, "maxLength": 80},
+        "harness_version": {"type": "string", "minLength": 1, "maxLength": 80},
+        "test_subject": {"enum": ["hardware_inventory", "android_poc", "compatibility_harness", "authorized_game_session"]},
+        "build_label": {"type": "string", "maxLength": 100}
+      }
+    },
+    "test": {
+      "type": "object", "additionalProperties": false, "required": ["scenario_id", "duration_seconds", "resolution"],
+      "properties": {
+        "scenario_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$"},
+        "duration_seconds": {"type": "number", "minimum": 0, "maximum": 86400},
+        "resolution": {
+          "type": "object", "additionalProperties": false, "required": ["width", "height"],
+          "properties": {"width": {"type": "integer", "minimum": 1, "maximum": 16384}, "height": {"type": "integer", "minimum": 1, "maximum": 16384}}
+        },
+        "quality_preset": {"type": "string", "maxLength": 40},
+        "notes": {"type": "string", "maxLength": 280}
+      }
+    },
+    "result": {
+      "type": "object", "additionalProperties": false, "required": ["outcome", "execution_stage"],
+      "properties": {
+        "outcome": {"enum": ["success", "failed", "incomplete"]},
+        "execution_stage": {"enum": ["inventory", "launch_attempted", "first_frame", "steady_state", "crashed"]},
+        "failure_category": {"type": "string", "maxLength": 80},
+        "exit_code": {"type": ["integer", "null"]}
+      }
+    },
+    "metrics": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "average_fps": {"type": "number", "minimum": 0, "maximum": 1000},
+        "one_percent_low_fps": {"type": "number", "minimum": 0, "maximum": 1000},
+        "frame_time_p50_ms": {"type": "number", "minimum": 0, "maximum": 60000},
+        "frame_time_p95_ms": {"type": "number", "minimum": 0, "maximum": 60000},
+        "frame_time_p99_ms": {"type": "number", "minimum": 0, "maximum": 60000},
+        "cpu_usage_percent": {"type": "number", "minimum": 0, "maximum": 100},
+        "gpu_usage_percent": {"type": "number", "minimum": 0, "maximum": 100},
+        "peak_process_ram_mb": {"type": "integer", "minimum": 0, "maximum": 4194304},
+        "temperature_c": {"type": "number", "minimum": -20, "maximum": 150}
+      }
+    },
+    "graphics_diagnostics": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "validation_error_count": {"type": "integer", "minimum": 0, "maximum": 1000000},
+        "device_lost_count": {"type": "integer", "minimum": 0, "maximum": 1000000},
+        "error_codes": {"type": "array", "maxItems": 32, "items": {"type": "string", "maxLength": 80}}
+      }
+    }
+  }
+}

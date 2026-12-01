@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "submission_id": "YYYYMMDDThhmmssZ-a1b2c3d4",
+  "owner": {"github_login": "your-github-login"},
+  "collected_at_utc": "2026-12-01T15:30:00Z",
+  "environment": {
+    "device_class": "windows_pc",
+    "device_model": "modelo opcional para celular",
+    "soc_model": "SoC opcional para celular",
+    "os": {"name": "windows", "version": "versao", "architecture": "x86_64"},
+    "cpu": {"vendor": "fabricante", "model": "modelo exato", "physical_cores": 8, "logical_cores": 16},
+    "memory": {"system_ram_mb": 32768, "gpu_memory_type": "dedicated", "gpu_memory_mb": 8192},
+    "gpu": {"vendor": "fabricante", "model": "modelo exato", "driver_version": "versao do driver", "graphics_api": "d3d12", "api_version": "versao da API"}
+  },
+  "software": {"project_revision": "hash do commit do projeto ou not-applicable", "harness_version": "versao", "test_subject": "compatibility_harness", "build_label": "rotulo nao proprietario opcional"},
+  "test": {
+    "scenario_id": "launch-smoke",
+    "duration_seconds": 60,
+    "resolution": {"width": 1920, "height": 1080},
+    "quality_preset": "low",
+    "notes": "Sem identificadores pessoais ou caminhos locais."
+  },
+  "result": {"outcome": "incomplete", "execution_stage": "launch_attempted", "failure_category": "categoria resumida", "exit_code": null},
+  "metrics": {
+    "average_fps": 0,
+    "one_percent_low_fps": 0,
+    "frame_time_p50_ms": 0,
+    "frame_time_p95_ms": 0,
+    "frame_time_p99_ms": 0,
+    "cpu_usage_percent": 0,
+    "gpu_usage_percent": 0,
+    "peak_process_ram_mb": 0,
+    "temperature_c": 0
+  },
+  "graphics_diagnostics": {"validation_error_count": 0, "device_lost_count": 0, "error_codes": []}
+}
